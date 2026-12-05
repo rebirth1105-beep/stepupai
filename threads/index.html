@@ -212,13 +212,13 @@ footer b{color:var(--soft)}
         </div>
       </div>
     </div>
-    <div class="feed" aria-label="23개월 동안 쌓은 글 1,768편을 한 칸씩 그린 그림"><canvas id="feed"></canvas></div>
+    <div class="feed" aria-label="쌓아 온 글 2,200편 이상을 한 칸씩 그린 그림"><canvas id="feed"></canvas></div>
     <div class="tally">
-      <div><b class="num">1,768편</b><span>쌓아 온 글</span></div>
+      <div><b class="num">2,200편+</b><span>쌓아 온 글</span></div>
       <div><b class="num">23개월</b><span>첫 글부터 팔로워 1만까지</span></div>
       <div><b class="num">0원</b><span>쓴 광고비</span></div>
     </div>
-    <p class="cap">칸 하나가 글 한 편입니다. 오래된 글은 흐리게, 최근 글일수록 밝게 그렸습니다. (2026년 6월 기준)</p>
+    <p class="cap">칸 하나가 글 한 편입니다. 오래된 글은 흐리게, 최근 글일수록 밝게 그렸습니다.</p>
   </div>
 </section>
 
@@ -387,7 +387,7 @@ footer b{color:var(--soft)}
 
 <footer>
   <b>스텝업 by 스레드</b> · 스텝업컴퍼니 · 대표 서진욱 · <a href="https://stepup-universe.ai.kr/">STEP UP UNIVERSE</a><br>
-  이용자 수치 출처: 메타 발표(2026.6), 와이즈앱·리테일(2025년 말) · 누적 글 수는 2026년 6월 기준<br>
+  이용자 수치 출처: 메타 발표(2026.6), 와이즈앱·리테일(2025년 말)<br>
   후기는 수강생이 직접 작성한 글에서 발췌했으며 이름 일부를 가렸습니다.
 </footer>
 
@@ -395,7 +395,7 @@ footer b{color:var(--soft)}
 
 <script>
 {
-  const TOTAL = 1768;
+  const TOTAL = 2200;
   const cv = document.getElementById('feed');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let shown = still ? TOTAL : 0;
