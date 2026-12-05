@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>스텝업 by 스레드 · 스레드 개념완성</title>
+<meta name="description" content="스레드 팔로워 1만 서진욱의 스레드 성장 프로그램. 매주 수요일 19:30 「스레드 개념완성」, 1:1 컨설팅, 30일 밀착 무제한 코칭, 운영대행.">
+<meta property="og:title" content="스텝업 by 스레드 · 스레드 개념완성">
+<meta property="og:description" content="스레드의 본질부터 성장의 원리까지. 매주 수요일 저녁 7시 30분, 줌.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://stepup-universe.ai.kr/threads/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE occasion: 브랜드 사이트, 짧고 센 문구, 프로다운 톤
+   IDEA 스레드 피드 그 자체: 글이 한 칸씩 쌓여 계정이 되는 모습
+   PICTURE 1,768칸 그리드(칸 하나=글 한 편), 오래된 글은 흐리고 최근 글일수록 밝게
+   COLOUR 흰 바탕, 검정 밴드, 포인트 블루 #2f5bff 하나
+   TYPE Inter(영문·숫자) + Pretendard(한글), 500~800
+   LAYOUT 상단 제목 가로, 그 아래 그리드 전폭 / 폰: 제목→그리드→버튼 */
+@font-face{font-family:"Pretendard Variable";src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f2f2f4);--soft:light-dark(#55555e,#a9a9b3);--faint:light-dark(#8a8a94,#77777f);--line:light-dark(#e6e6ea,#26262c);--raised:light-dark(#f5f5f7,#17171b);--dark:#0b0b0d;--on-dark:#ffffff;--on-dark-soft:#a3a3ad;--dark-line:rgba(255,255,255,.13);--accent:#2f5bff;--accent-2:light-dark(#2f5bff,#6f8cff);--accent-soft:light-dark(#eaefff,#161d3a);--sans:"Inter","Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.65 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.18;font-weight:800}
+p{margin:14px 0 0}
+.in{max-width:1120px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark p,.dark .soft{color:var(--on-dark-soft)}
+.soft{color:var(--soft)}
+.lede{font-size:clamp(17px,2vw,19px);color:var(--soft);max-width:44ch}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbd{display:inline-block;font-size:12px;font-weight:700;color:#d1242f;background:#ffe9eb;border-radius:5px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+
+/* top */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid var(--dark-line)}
+.logo{font-weight:800;font-size:16px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo b{color:#8fa6ff;font-weight:800}
+.top nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:#c9c9d1;padding:8px 11px;border-radius:8px}
+.top nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:900px){.top nav{display:none}.top{justify-content:space-between}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--accent);white-space:nowrap}
+.btn:hover{background:#1f45e0}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:rgba(127,127,127,.12)}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:14.5px;border-radius:10px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8fa6ff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* hero */
+.hero{padding-bottom:clamp(36px,5vw,56px)}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:1.06;font-weight:800;letter-spacing:-.045em}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .head p{font-size:clamp(17px,2vw,19px);max-width:34ch;margin:0}
+@media(max-width:820px){.hero .head{grid-template-columns:1fr}}
+.feed{position:relative;height:clamp(220px,30vw,330px);margin-top:clamp(32px,5vw,52px)}
+.feed canvas{position:absolute;inset:0;width:100%;height:100%}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--dark-line);margin-top:18px}
+.tally div{padding:16px 0 0}
+.tally b{display:block;font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.tally span{font-size:14px;color:var(--on-dark-soft)}
+.cap{font-size:13px;color:var(--on-dark-soft);margin-top:14px}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 64px;align-items:start}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.figs div{background:var(--raised);border-radius:14px;padding:18px 16px}
+.figs b{display:block;font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.figs span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+.src{font-size:13px;color:var(--faint);margin-top:12px}
+.cmp{display:grid;gap:8px}
+.cmp div{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;font-size:15px;color:var(--soft)}
+.cmp div b{color:var(--ink);font-weight:700}
+.cmp .us{background:var(--accent);border-color:var(--accent);color:#fff}
+.cmp .us b{color:#fff}
+.cmp .h{border:0;padding-block:0 4px;font-size:13px;color:var(--faint)}
+@media(max-width:520px){.cmp div{grid-template-columns:1fr 1fr}.cmp div b{grid-column:1/-1}.cmp .h{display:none}}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--dark-line);border:1px solid var(--dark-line);border-radius:16px;overflow:hidden;margin-top:36px}
+.proof div{background:var(--dark);padding:22px 20px}
+.proof b{display:block;font-size:clamp(30px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.proof span{display:block;font-size:14.5px;color:var(--on-dark-soft);margin-top:8px;line-height:1.45}
+.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:600px){.press{grid-template-columns:1fr}}
+.press a{text-decoration:none;display:block}
+.press img{border-radius:12px;border:1px solid var(--dark-line);width:100%;background:#fff}
+.press span{display:block;margin-top:10px;font-weight:700;font-size:15px}
+.press small{display:block;color:var(--on-dark-soft);font-weight:500;font-size:13px}
+.press a:hover span{color:#8fa6ff}
+
+/* route */
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:0;margin-top:40px;align-items:stretch}
+.stop{position:relative;padding:22px 22px 24px;border-radius:18px;background:var(--raised);display:flex;flex-direction:column}
+.stop .k{font-size:13.5px;font-weight:700;color:var(--accent-2)}
+.stop h3{font-size:clamp(21px,2.4vw,25px);font-weight:800;margin-top:6px;line-height:1.25}
+.stop p{font-size:15px;color:var(--soft);margin-top:8px;flex:1}
+.stop .pr{font-weight:700;font-size:17px;margin-top:14px}
+.stop .pr s{color:var(--faint);font-weight:500;font-size:14px;margin-right:6px}
+.stop.first{background:var(--accent);color:#fff}
+.stop.first .k,.stop.first p{color:#dfe6ff}
+.arrow{display:flex;align-items:center;justify-content:center;width:44px;flex:none;color:var(--faint);font-size:22px}
+.leg{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+.split{display:grid;gap:12px}
+.split .stop{padding:18px 20px 20px}
+.split .stop h3{font-size:20px}
+.route>.leg:first-child{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.route{grid-template-columns:1fr}.leg,.route>.leg:first-child{grid-template-columns:1fr}.arrow{width:auto;height:40px;transform:rotate(90deg)}}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+@media(max-width:1000px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.picks{grid-template-columns:1fr}}
+.picks .stop{text-decoration:none;color:inherit;border:1px solid transparent;transition:transform .15s ease}
+.picks .stop:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+.picks .stop.first .more{color:#fff}
+@media(prefers-reduced-motion:reduce){.picks .stop{transition:none}}
+.more{font-size:14.5px;font-weight:700;color:var(--accent-2);text-decoration:none;margin-top:10px;display:inline-block}
+.more:hover{text-decoration:underline}
+
+/* live */
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+@media(max-width:860px){.live{grid-template-columns:1fr}}
+.card{background:#fff;color:#111114;border-radius:20px;padding:clamp(22px,3vw,32px)}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;font-size:16px}
+.card dt{color:#77777f;font-weight:600;white-space:nowrap}
+.card dd{margin:0;font-weight:700}
+.card .btn{width:100%;margin-top:24px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.steps li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 8px #3d66ff,inset 0 0 0 14px #fff;margin-top:1px}
+.steps b{display:block;font-size:17px;color:#fff}
+.steps span{font-size:15px;color:var(--on-dark-soft)}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+@media(max-width:860px){.reviews{grid-template-columns:1fr}}
+.reviews figure{margin:0;background:var(--raised);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.reviews blockquote{margin:0;font-size:15.5px;line-height:1.7;flex:1}
+.reviews figcaption{margin-top:14px;font-size:13.5px;color:var(--faint);font-weight:600}
+
+/* me */
+.me{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px 56px;align-items:start}
+@media(max-width:720px){.me{grid-template-columns:1fr}.me img{width:180px}}
+.me img{width:260px;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.me .name{font-size:clamp(34px,5vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.me .role{color:var(--accent-2);font-weight:700;margin-top:8px}
+.creds{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+@media(max-width:900px){.creds{grid-template-columns:1fr}}
+.creds li{font-size:15px;line-height:1.5;padding-left:14px;position:relative}
+.creds li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+.quote{font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.5;letter-spacing:-.025em;margin-top:28px}
+.b2b{margin-top:20px;font-size:15px;color:var(--soft);background:var(--raised);border-radius:12px;padding:14px 16px}
+
+/* faq */
+.faq{margin-top:28px;border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;font-weight:400;color:var(--accent-2)}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 20px;color:var(--soft);font-size:15.5px}
+.faq .a p{margin:0}
+
+/* end */
+.end{text-align:center}
+.end h2{max-width:18ch;margin-inline:auto}
+.end .row{justify-content:center}
+.tel{margin-top:22px;font-size:15px;color:var(--on-dark-soft)}
+.copy{margin-left:8px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--dark-line);border-radius:7px;padding:4px 10px;cursor:pointer}
+footer{padding:32px max(5vw,18px) 110px;font-size:13px;color:var(--faint);line-height:1.8;border-top:1px solid var(--line)}
+footer b{color:var(--soft)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--dark) 95%,transparent);backdrop-filter:blur(12px);color:#fff;border-top:1px solid var(--dark-line)}
+.bar span{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:720px){.bar{display:flex}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top">스텝업 <b>by 스레드</b></a>
+  <nav aria-label="메뉴">
+    <a href="#me">대표 소개</a>
+    <a href="#proof">결과</a>
+    <a href="#live">스레드 개념완성</a>
+    <a href="#diagnosis">1:1 컨설팅</a>
+    <a href="https://rebirth1105-beep.github.io/threads/coaching/">밀착 코칭</a>
+    <a href="https://rebirth1105-beep.github.io/threads/agency/">운영대행</a>
+  </nav>
+  <a class="btn sm" href="#live">개념완성 신청</a>
+</header>
+
+<main>
+<section class="band dark hero" id="top">
+  <div class="in">
+    <div class="head">
+      <h1>글 몇 줄로<br>고객이 찾아오는<br>계정을 만듭니다</h1>
+      <div>
+        <p>광고비 없이 스레드 팔로워 1만을 만든 원리를, 매주 수요일 「스레드 개념완성」에서 보여 드립니다.</p>
+        <div class="row">
+          <a class="btn" href="#live">이번 주 스레드 개념완성 신청</a>
+          <a class="btn line" href="#route">프로그램 보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="feed" aria-label="23개월 동안 쌓은 글 1,768편을 한 칸씩 그린 그림"><canvas id="feed"></canvas></div>
+    <div class="tally">
+      <div><b class="num">1,768편</b><span>쌓아 온 글</span></div>
+      <div><b class="num">23개월</b><span>첫 글부터 팔로워 1만까지</span></div>
+      <div><b class="num">0원</b><span>쓴 광고비</span></div>
+    </div>
+    <p class="cap">칸 하나가 글 한 편입니다. 오래된 글은 흐리게, 최근 글일수록 밝게 그렸습니다. (2026년 6월 기준)</p>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="in why">
+    <div>
+      <h2>사진도 영상도 없이,<br>글만으로 노출됩니다</h2>
+      <p class="lede">인스타그램을 만든 메타의 '글' SNS입니다. 글이 좋으면 팔로워가 없어도 추천 피드에 올라갑니다.</p>
+      <div class="figs">
+        <div><b class="num">5억</b><span>전 세계 월간 이용자</span></div>
+        <div><b class="num">692만</b><span>국내 월간 이용자</span></div>
+        <div><b class="num">+80%</b><span>국내 이용 시간 1년 새</span></div>
+      </div>
+      <p class="src">출처: 메타 발표(2026.6), 와이즈앱·리테일(2025년 말)</p>
+    </div>
+    <div class="cmp" role="table" aria-label="채널 비교">
+      <div class="h" role="row"><span role="columnheader">채널</span><span role="columnheader">만드는 데 드는 것</span><span role="columnheader">노출되려면</span></div>
+      <div role="row"><b role="rowheader">인스타그램</b><span role="cell">사진·영상 촬영, 디자인</span><span role="cell">팔로워 또는 광고비</span></div>
+      <div role="row"><b role="rowheader">유튜브</b><span role="cell">기획·촬영·편집</span><span role="cell">몇 달 이상 꾸준한 업로드</span></div>
+      <div role="row"><b role="rowheader">블로그</b><span role="cell">긴 글, 사진 여러 장</span><span role="cell">검색 상위 경쟁</span></div>
+      <div role="row" class="us"><b role="rowheader">스레드</b><span role="cell">글 몇 줄</span><span role="cell">글이 좋으면 바로 추천 피드에</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="proof">
+  <div class="in">
+    <h2>조회수가 아니라<br>사람이 움직였습니다</h2>
+    <p class="lede" style="color:var(--on-dark-soft)">스레드 글 하나로 모집하고, 모으고, 연결했습니다.</p>
+    <div class="proof">
+      <div><b class="num">이틀, 25명</b><span>스레드 강의 모집</span></div>
+      <div><b class="num">25명</b><span>대한청년일보 기자단 모집</span></div>
+      <div><b class="num">22명</b><span>오프라인 커뮤니티 '성장하는 남녀들의 모임'</span></div>
+      <div><b class="num">이틀, 15명</b><span>크리스마스이브 번개 파티 마감</span></div>
+    </div>
+    <div class="press">
+      <a href="https://www.koreayouthdaily.com/news/525850" target="_blank" rel="noopener">
+        <img src="press-1.jpg" alt="대한청년일보 기사: 스레드로 모객하는 강사의 비밀 공개" loading="lazy">
+        <span>'스레드'로 모객하는 강사의 비밀 공개 →<small>대한청년일보 · 2026.07</small></span>
+      </a>
+      <a href="https://www.koreayouthdaily.com/news/533126" target="_blank" rel="noopener">
+        <img src="press-2.jpg" alt="대한청년일보 기사: 스레드 마케팅 실전 라이브 클래스" loading="lazy">
+        <span>광고비 0원으로 고객 만든다 →<small>대한청년일보 · 2026.08</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="me" aria-label="대표 소개" style="background:var(--raised)">
+  <div class="in me">
+    <img src="leader.jpg" alt="서진욱" width="260" height="325">
+    <div>
+      <div class="name">서진욱</div>
+      <div class="role">스텝업컴퍼니 대표 · 스레드 팔로워 1만 · 직접 운영하고 직접 코칭합니다</div>
+      <p class="quote">"좋은 글을 정리하는 개인 메모장처럼 쓰다가, 어느 순간 사람들이 모이기 시작했습니다."</p>
+      <ul class="creds">
+        <li>인터넷 언론사 〈대한청년일보〉 대표</li>
+        <li>광고대행사 〈스텝업컴퍼니〉 대표</li>
+        <li>한국디지털언론협회 이사</li>
+        <li>교보문고 베스트셀러 〈이번 생은 망했다 다음 생에나 책 읽자〉 공저</li>
+        <li>유니콘 IT 기업 메가존 서비스 기획자 (아시아나항공 · GS글로벌)</li>
+        <li>에듀테크 스타트업 창업 멤버 · 주주 / N사 실시간 검색어 1위</li>
+        <li>창업보육전문매니저 · 청년창업 상생프로젝트 〈이룸그룹〉 운영</li>
+        <li>강사온스쿨 스레드 마케팅 특강 1·2기 · 한국디지털언론협회 초청 특강</li>
+      </ul>
+      <p class="b2b">기업 · 기관 · 대학의 스레드 마케팅 강연과 교육도 진행합니다. 전화나 DM으로 문의해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="route">
+  <div class="in">
+    <h2>지금 어떤 상황이세요?</h2>
+    <p class="lede">상황에 맞는 것 하나만 고르시면 됩니다.</p>
+    <div class="picks">
+      <a class="stop" href="#live">
+        <span class="k">스레드를 제대로 시작하고 싶다면</span>
+        <h3>스레드 개념완성</h3>
+        <p>매주 수요일 저녁 7시 30분, 줌으로 스레드의 본질과 성장 원리를 다루고 실제 계정을 같이 봅니다.</p>
+        <div class="pr">무료</div>
+        <span class="more">강의 신청 →</span>
+      </a>
+      <a class="stop" id="diagnosis" href="https://www.threads.net/@ceo_jinuk" target="_blank" rel="noopener">
+        <span class="k">하고는 있는데 왜 안 되는지 모르겠다면</span>
+        <h3>1:1 컨설팅</h3>
+        <p>30분 동안 계정 방향, 프로필, 글, 문의로 이어지는 흐름까지 어디서 새는지 짚습니다.</p>
+        <div class="pr num">50,000원</div>
+        <span class="more">DM으로 신청 →</span>
+      </a>
+      <a class="stop" href="https://rebirth1105-beep.github.io/threads/coaching/">
+        <span class="k">직접 쓰는데 봐 줄 사람이 필요하다면</span>
+        <h3>30일 밀착 무제한 코칭</h3>
+        <p>한 달 동안 카톡·전화·줌으로 쓰는 글마다 같이 봅니다. 기수마다 5명만 받습니다.</p>
+        <div class="pr num">300,000원</div>
+        <span class="more">코칭 자세히 →</span>
+      </a>
+      <a class="stop first" href="https://rebirth1105-beep.github.io/threads/agency/">
+        <span class="k">시간이 없어 맡기고 싶다면</span>
+        <h3>운영대행</h3>
+        <p>기획·작성·게시·리포트까지 맡습니다. 모든 글은 대표님 확인 후 올립니다.</p>
+        <div class="pr num">월 60만 원부터</div>
+        <span class="more">대행 자세히 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="live">
+  <div class="in live">
+    <div>
+      <h2>스레드 개념완성</h2>
+      <p class="lede" style="color:var(--on-dark-soft)">스레드의 본질부터 성장의 원리까지. 스레드를 한다면 한 번은 반드시 들어야 할 강의입니다.</p>
+      <ul class="steps">
+        <li><div><b>60분 핵심 강의</b><span>브랜딩과 계정 설계, 반응을 만드는 글쓰기, 사람을 모으는 운영, 영향력을 기회로 잇는 법까지.</span></div></li>
+        <li><div><b>20분 공개 코칭</b><span>신청서에 계정을 남기면 그중 몇 개를 골라 그 자리에서 같이 봅니다.</span></div></li>
+        <li><div><b>10분 질의응답</b><span>궁금한 점을 묻고, 혼자 할지 함께할지 고르는 기준을 드립니다.</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <dl>
+        <dt>일정</dt><dd>매주 수요일 저녁 7시 30분 ~ 9시</dd>
+        <dt>방식</dt><dd>줌 라이브</dd>
+        <dt>대상</dt><dd>스레드로 나를 알리고 싶은 모든 분</dd>
+        <dt>비용</dt><dd>무료</dd>
+      </dl>
+      <a class="btn" href="https://forms.gle/KRtnBud2e2213Lym6">스레드 개념완성 신청하기</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="in">
+    <h2>혼자 헤매던 사람이<br>방향을 잡았습니다</h2>
+    <div class="reviews">
+      <figure><blockquote>수업을 들으면서 스레드를 개설했고, 약 3일 만에 팔로워 50명을 만들었습니다. 인스타그램은 정성껏 올려도 반응이 없어 지쳤었는데, 스레드는 올리면 바로 반응이 와서 훨씬 재밌더라고요.</blockquote><figcaption>권O서 · 로컬 브랜드 창업</figcaption></figure>
+      <figure><blockquote>1시간이 어떻게 지나가는지 모르게 코칭해주셨어요. 그냥 '이렇게 쓰세요'가 아니라 꼼꼼하고 상세하게 개인의 성향까지 고려해서 코칭해주세요.</blockquote><figcaption>장O인 · 1:1 컨설팅</figcaption></figure>
+      <figure><blockquote>대치동에서 26년 동안 학생을 만나고 저서도 12권 썼는데, 온라인은 또 다른 세상이었습니다. 온라인은 결국 제가 부딪혀야 하는 영역이라는 걸 알게 됐습니다. 어제 첫 스레드를 올렸습니다.</blockquote><figcaption>김O연 · 대치동 26년차 강사</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>스레드를 한 번도 안 해 봤는데 괜찮을까요?</summary><div class="a"><p>괜찮습니다. 스레드 개념완성은 계정 설계부터 다룹니다. 계정이 없어도 들으실 수 있습니다.</p></div></details>
+      <details><summary>스레드 개념완성은 정말 무료인가요?</summary><div class="a"><p>네. 끝에 다음 단계를 안내하지만, 신청은 원하는 분만 하시면 됩니다.</p></div></details>
+      <details><summary>코칭과 대행은 무엇이 다른가요?</summary><div class="a"><p>코칭은 직접 쓰고 저희가 한 달 동안 함께 봅니다. 대행은 기획부터 게시까지 저희가 맡고, 확인만 하시면 됩니다.</p></div></details>
+      <details><summary>자동화 프로그램이나 팔로워 구매를 쓰나요?</summary><div class="a"><p>쓰지 않습니다. 좋아요·팔로워 구매나 자동 댓글은 계정을 망가뜨립니다. 글로만 키웁니다.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark end" id="contact">
+  <div class="in">
+    <h2>어디서부터 할지 모르겠다면, 이번 주 수요일에 오세요</h2>
+    <div class="row">
+      <a class="btn" href="#live">스레드 개념완성 신청</a>
+      <a class="btn line" href="https://www.threads.net/@ceo_jinuk" target="_blank" rel="noopener">스레드 DM 보내기</a>
+    </div>
+    <p class="tel">전화 <span id="phone" class="num">010-9123-2789</span> (서진욱)<button class="copy" type="button" id="copy">복사</button></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>스텝업 by 스레드</b> · 스텝업컴퍼니 · 대표 서진욱 · <a href="https://stepup-universe.ai.kr/">STEP UP UNIVERSE</a><br>
+  이용자 수치 출처: 메타 발표(2026.6), 와이즈앱·리테일(2025년 말) · 누적 글 수는 2026년 6월 기준<br>
+  후기는 수강생이 직접 작성한 글에서 발췌했으며 이름 일부를 가렸습니다.
+</footer>
+
+<div class="bar"><span>매주 수 19:30 스레드 개념완성</span><a class="btn sm" href="#live">신청하기</a></div>
+
+<script>
+{
+  const TOTAL = 1768;
+  const cv = document.getElementById('feed');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = still ? TOTAL : 0;
+  let raf = 0;
+
+  const draw = () => {
+    const W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    // 칸 크기: TOTAL칸이 W×H에 꽉 차도록
+    const cell = Math.sqrt((W * H) / TOTAL);
+    let cols = Math.floor(W / cell);
+    let rows = Math.ceil(TOTAL / cols);
+    while (rows * (W / cols) > H) { cols++; rows = Math.ceil(TOTAL / cols); }
+    const step = W / cols, gap = Math.max(1, step * 0.18), size = step - gap;
+    const top = H - rows * step;
+    for (let i = 0; i < shown; i++) {
+      const col = i % cols, row = Math.floor(i / cols);
+      const t = i / (TOTAL - 1);
+      c.fillStyle = `rgba(255,255,255,${(0.1 + t * 0.85).toFixed(3)})`;
+      c.fillRect(col * step, top + row * step, size, size);
+    }
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(cv);
+
+  if (!still) {
+    const t0 = performance.now(), dur = 1800;
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      shown = Math.round(TOTAL * (1 - (1 - p) ** 3));
+      draw();
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', () => {
+    const txt = document.getElementById('phone').textContent;
+    const done = () => { btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = '복사'; }, 1500); };
+    try { navigator.clipboard.writeText(txt).then(done, () => {}); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
