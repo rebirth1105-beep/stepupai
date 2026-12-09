@@ -102,6 +102,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav { display: flex; gap: 30px; font-size: 15px; color: var(--ink-2); }
 .nav a { text-decoration: none; }
 .nav a:hover { color: var(--ink); }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.logo { white-space: nowrap; }
+@media (max-width: 440px) { .logo-short { display: none !important; } }
+.lounge-link { height: 42px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent-ink); background: var(--green-soft); white-space: nowrap; }
+.lounge-link:hover { filter: brightness(.97); }
+.member-door { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 22px clamp(24px, 4vw, 40px); border-radius: var(--r-md); background: var(--paper); border: 1px solid var(--line); text-decoration: none; }
+.member-door b { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+.member-door span { color: var(--ink-2); font-size: 15px; }
+.member-door .go { font-weight: 600; color: var(--accent-ink); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -443,6 +452,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .header-bar { padding-left: 18px; height: 56px; }
+  .lounge-link { padding: 0 12px; font-size: 13px; height: 38px; }
+  .header .btn--sm { padding: 0 14px; height: 38px; font-size: 13px; }
   .benefits, .bento, .criteria { grid-template-columns: minmax(0, 1fr); }
   .prog--main { grid-column: auto; }
   .benefit, .prog { min-height: 0; gap: 28px; }
@@ -474,7 +485,10 @@ ul { margin: 0; padding: 0; list-style: none; }
         <span class="logo-full" data-text="brand.name"></span><span class="logo-short" data-text="brand.short"></span>
       </a>
       <nav class="nav" id="nav" aria-label="섹션 이동"></nav>
-      <a class="btn btn--sm" data-join href="#join" data-text="brand.headerCta"></a>
+      <div class="header-actions">
+        <a class="lounge-link" href="lounge/">멤버 라운지</a>
+        <a class="btn btn--sm" data-join href="#join" data-text="brand.headerCta"></a>
+      </div>
     </div>
   </div>
 </header>
@@ -664,6 +678,7 @@ ul { margin: 0; padding: 0; list-style: none; }
         </div>
         <div class="contact" id="contact"></div>
       </div>
+    <a class="member-door" href="lounge/"><div><b>이미 스텝업클럽 회원이신가요?</b><br><span>모임 일정, 회원에게 받을 수 있는 도움, 부탁하는 방법은 멤버 라운지에.</span></div><span class="go">멤버 라운지 →</span></a>
     </div>
   </section>
 </main>
