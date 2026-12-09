@@ -369,6 +369,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 .later li { display: flex; justify-content: space-between; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--dark-line); font-size: 14px; }
 .later li span:first-child { color: var(--on-dark-2); font-variant-numeric: tabular-nums; flex: none; }
 .later li span:last-child { text-align: right; }
+.next-fee { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.fee { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgba(255, 244, 232, .1); color: var(--on-dark); }
+.fee--member { background: #F0A070; color: #2B2420; }
+.fee--only { background: transparent; border: 1px solid var(--dark-line); color: var(--on-dark-2); }
+.next-wait { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -0.04em; margin-top: 14px; }
+.next-wait + p { color: var(--on-dark-2); margin-top: 10px; font-size: 15px; }
+.past { margin-top: clamp(40px, 6vw, 64px); }
+.past-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.past-head h3 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.04em; }
+.past-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pcard { background: var(--paper); border-radius: var(--r-md); overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; min-width: 0; }
+.pcard-img { aspect-ratio: 16 / 10; max-width: 100%; background: var(--c, var(--green-soft)); display: grid; place-items: center; overflow: hidden; }
+.pcard-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcard-img span { font-family: var(--en); font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
+.pcard-body { padding: 18px 20px 20px; display: grid; gap: 4px; align-content: start; }
+.pcard-date { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pcard-title { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.45; }
+.pcard-desc { font-size: 14px; color: var(--ink-2); }
+.pcard-link { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+a.pcard:hover .pcard-img img { transform: scale(1.03); }
+.pcard-img img { transition: transform .3s ease; }
+@media (max-width: 1000px) { .past-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .past-list { grid-template-columns: minmax(0, 1fr); } }
 .cat { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
 .cat.class { background: var(--green-soft); color: var(--accent-ink); }
 .cat.read { background: var(--sprout-soft); color: var(--sprout); }
@@ -599,12 +622,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   </section>
 
   <!-- 모임 일정 (구글시트 연동) -->
-  <section class="section" id="schedule" style="padding-top:0" hidden>
+  <section class="section" id="schedule" style="padding-top:0">
     <div class="wrap">
       <div class="head">
         <span class="label">Schedule</span>
-        <h2 class="title">다가오는 모임</h2>
-        <p class="lead">날짜를 누르면 그날의 모임을 볼 수 있어요.</p>
+        <h2 class="title">함께하는 모임</h2>
+        <p class="lead">회원이 아니어도 신청할 수 있는 모임이 있어요. 모임마다 참여 대상과 참가비가 달라요.</p>
       </div>
       <div class="sched">
         <div class="next-card" id="next"></div>
@@ -624,6 +647,10 @@ ul { margin: 0; padding: 0; list-style: none; }
           <div class="cal" id="cal"></div>
           <div class="day-detail" id="day-detail"></div>
         </div>
+      </div>
+      <div class="past" id="past" hidden>
+        <div class="past-head"><span class="label">Past Meetups</span><h3>지난 모임</h3></div>
+        <div class="past-list" id="past-list"></div>
       </div>
     </div>
   </section>
@@ -901,7 +928,7 @@ const CONTENT = {
   $("#hero-title").innerHTML = rich(CONTENT.hero.title);
   $("#hero-sub").innerHTML = rich(CONTENT.hero.subtitle);
   $("#hero-sub").hidden = !CONTENT.hero.subtitle;
-  $("#nav").innerHTML = CONTENT.nav.map((n) => `<a href="${esc(n.href)}"${n.href === "#schedule" ? " data-sched hidden" : ""}>${esc(n.label)}</a>`).join("");
+  $("#nav").innerHTML = CONTENT.nav.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("");
   // 리더
   $("#gallery").innerHTML = CONTENT.gallery.items.map((g, i) =>
     `<figure class="shot${i === 0 ? " shot--big" : ""}">${g.href ? `<a href="${esc(g.href)}" target="_blank" rel="noopener" aria-label="${esc(g.title)} 기사 보기">` : ""}<img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy"${g.pos ? ` style="object-position:${esc(g.pos)}"` : ""}><figcaption>${esc(g.title)}${g.year ? `<span>${esc(g.year)}</span>` : ""}${g.href ? `<span class="shot-link">기사 보기 ↗</span>` : ""}</figcaption>${g.href ? "</a>" : ""}</figure>`
@@ -1040,7 +1067,8 @@ const CONTENT = {
   function toEvents(rows) {
     const head = rows.shift().map((h) => h.trim());
     const col = (n) => head.indexOf(n);
-    const c = { d: col("날짜"), t: col("시작 시간"), k: col("종류"), n: col("모임명"), p: col("장소"), y: col("공개"), s: col("한 줄 소개"), l: col("신청 링크") };
+    const c = { d: col("날짜"), t: col("시작 시간"), k: col("종류"), n: col("모임명"), p: col("장소"), y: col("공개"), s: col("한 줄 소개"), l: col("신청 링크"),
+      a: col("대상"), fm: col("회원 참가비"), fn: col("비회원 참가비"), rv: col("후기 링크"), ph: col("사진") };
     const get = (r, i) => (i >= 0 && r[i] ? r[i].trim() : "");
     return rows.map((r) => {
       const dm = get(r, c.d).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
@@ -1052,7 +1080,11 @@ const CONTENT = {
         type: TYPE_BY_LABEL[get(r, c.k)] || "net",
         title: get(r, c.n), place: get(r, c.p), desc: get(r, c.s),
         link: /^https:\/\//.test(link) ? link : "",
-        open: get(r, c.y).toUpperCase() !== "N"
+        open: get(r, c.y).toUpperCase() !== "N",
+        membersOnly: /회원/.test(get(r, c.a)) && !/누구|비회원/.test(get(r, c.a)),
+        feeM: get(r, c.fm), feeN: get(r, c.fn),
+        review: /^https:\/\//.test(get(r, c.rv)) ? get(r, c.rv) : "",
+        photo: get(r, c.ph)
       };
     }).filter((e) => e.date && e.title && e.open);
   }
@@ -1062,33 +1094,55 @@ const CONTENT = {
   const btn = (href, label) => `<a class="btn btn--light" href="${esc(href)}" target="_blank" rel="noopener" style="justify-self:start"><span>${label}</span><span class="btn-arrow" aria-hidden="true">→</span></a>`;
   const nextEl = document.getElementById("next");
   const chip = document.getElementById("hero-next");
-  // 다가올 모임이 없으면 일정 칸·메뉴·첫 화면 칩을 모두 숨김 → 시트에 앞으로의 모임이 생기면 자동으로 다시 보임
-  function showSchedule(on) {
-    document.getElementById("schedule").hidden = !on;
-    chip.hidden = !on;
-    document.querySelectorAll("[data-sched]").forEach((a) => (a.hidden = !on));
-  }
+  // 참가비: 숫자만 적으면 「2만원」「15,000원」처럼, 글자로 적으면 그대로 표시
+  const won = (v) => { const n = Number(String(v).replace(/[^\d]/g, "")); if (!/\d/.test(v) || !n) return v; return n % 10000 === 0 ? n / 10000 + "만원" : n.toLocaleString("ko-KR") + "원"; };
+  const fees = (e) => {
+    const out = [];
+    if (e.feeM) out.push(`<span class="fee fee--member">회원 ${esc(won(e.feeM))}</span>`);
+    if (e.membersOnly) out.push(`<span class="fee fee--only">회원 전용</span>`);
+    else if (e.feeN) out.push(`<span class="fee">비회원 ${esc(won(e.feeN))}</span>`);
+    else out.push(`<span class="fee">비회원도 참여 가능</span>`);
+    return `<div class="next-fee">${out.join("")}</div>`;
+  };
 
   function renderNext(state) {
     const up = EVENTS.filter((e) => e.date >= todayKey).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!up.length) {
-      showSchedule(false);
-      nextEl.innerHTML = `<div><span class="k">Next Meetup</span><p class="next-empty" style="margin-top:14px">${state === "error" ? "일정을 불러오지 못했어요. 오픈채팅에서 최신 일정을 확인해 주세요." : "다음 모임을 준비하고 있어요. 오픈채팅에서 가장 먼저 알려드릴게요."}</p></div>${btn(OPEN_CHAT, "오픈채팅 입장하기")}`;
+      // 다가올 모임이 없을 때도 칸은 숨기지 않음 → 소식 받기 + 아래 「지난 모임」으로 활동을 보여 줌
+      chip.hidden = true;
+      nextEl.innerHTML = `<div><span class="k">Next Meetup</span><p class="next-wait">${state === "error" ? "일정을 불러오지 못했어요" : "다음 모임을 준비하고 있어요"}</p><p>새 모임이 열리면 오픈채팅에서 가장 먼저 알려드려요.</p></div>${btn(OPEN_CHAT, "다음 모임 소식 받기")}`;
       return;
     }
     const e = up[0];
     const diff = Math.round((parse(e.date) - today) / 86400000);
     const dd = diff === 0 ? "D-DAY" : "D-" + diff;
     chip.innerHTML = `<b>${dd}</b><span>다음 모임 · ${esc(e.title)}</span>`;
-    showSchedule(true);
+    chip.hidden = false;
     nextEl.innerHTML =
       `<div><span class="k">Next Meetup</span><span class="cat ${e.type}">${TYPE[e.type].label}</span>
         <p class="next-dday">${dd}</p>
         <h3>${esc(e.title)}</h3>
         <ul class="next-meta"><li>${ICO_CAL}${fmt(e.date)} ${time12(e.time)}</li>${e.place ? `<li>${ICO_PIN}${esc(e.place)}</li>` : ""}</ul>
+        ${fees(e)}
         ${e.desc ? `<p class="next-desc">${esc(e.desc)}</p>` : ""}</div>` +
-      (up.length > 1 ? `<ul class="later">${up.slice(1, 4).map((x) => `<li><span>${fmt(x.date)}</span><span>${esc(x.title)}</span></li>`).join("")}</ul>` : "") +
-      btn(e.link || OPEN_CHAT, "참여 신청하기");
+      (up.length > 1 ? `<ul class="later">${up.slice(1, 4).map((x) => `<li><span>${fmt(x.date)}</span><span>${esc(x.title)}${x.membersOnly ? " · 회원 전용" : ""}</span></li>`).join("")}</ul>` : "") +
+      (e.membersOnly ? btn(OPEN_CHAT, "회원 전용 · 합류 문의") : btn(e.link || OPEN_CHAT, "참여 신청하기"));
+  }
+
+  // 지난 모임: 시트의 지난 날짜 행 (사진 칸 = meetups/ 폴더 파일명 또는 https 주소, 후기 링크 = 기사 등)
+  const TYPE_BG = { class: "var(--green-soft)", read: "var(--sprout-soft)", culture: "var(--plum-soft)", net: "var(--line)" };
+  function renderPast() {
+    const past = EVENTS.filter((e) => e.date < todayKey).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+    document.getElementById("past").hidden = !past.length;
+    document.getElementById("past-list").innerHTML = past.map((e) => {
+      const src = e.photo ? (/^https:\/\//.test(e.photo) ? e.photo : "meetups/" + e.photo) : "";
+      const img = src ? `<img src="${esc(src)}" alt="${esc(e.title)}" loading="lazy">` : `<span>${TYPE[e.type].label}</span>`;
+      const tag = e.review ? "a" : "div";
+      return `<${tag} class="pcard"${e.review ? ` href="${esc(e.review)}" target="_blank" rel="noopener"` : ""}>
+        <div class="pcard-img" style="--c:${TYPE_BG[e.type]}">${img}</div>
+        <div class="pcard-body"><span class="pcard-date">${fmt(e.date)}${e.place ? " · " + esc(e.place) : ""}</span><span class="pcard-title">${esc(e.title)}</span>${e.desc ? `<span class="pcard-desc">${esc(e.desc)}</span>` : ""}${e.review ? `<span class="pcard-link">후기 보기 ↗</span>` : ""}</div>
+      </${tag}>`;
+    }).join("");
   }
 
   let view = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -1129,7 +1183,7 @@ const CONTENT = {
       byDate = {};
       EVENTS.forEach((e) => (byDate[e.date] = byDate[e.date] || []).push(e));
       Object.values(byDate).forEach((l) => l.sort((a, b) => a.time.localeCompare(b.time)));
-      renderNext(); renderCal();
+      renderNext(); renderCal(); renderPast();
     })
     .catch(() => renderNext("error"));
 })();
