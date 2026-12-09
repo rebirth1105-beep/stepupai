@@ -419,6 +419,30 @@ a.pcard:hover .pcard-img img { transform: scale(1.03); }
 .day-detail b { display: block; font-size: 13px; margin-bottom: 4px; }
 .day-detail p { color: var(--ink-2); }
 
+/* ---------- Press ---------- */
+.press-club { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; }
+.pr { background: var(--paper); border-radius: var(--r-md); overflow: hidden; text-decoration: none; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.pr-img { aspect-ratio: 16 / 9; max-width: 100%; background: var(--green-soft); overflow: hidden; }
+.pr-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.pr:hover .pr-img img { transform: scale(1.03); }
+.pr-body { padding: 20px 22px 22px; display: grid; gap: 8px; align-content: start; }
+.pr-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--ink-3); }
+.pr-meta b { font-weight: 600; color: var(--accent-ink); }
+.pr-title { font-size: 18px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.45; }
+.pr-desc { font-size: 15px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pr-go { font-size: 14px; font-weight: 600; color: var(--accent-ink); margin-top: 4px; }
+.pr--feature .pr-title { font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.045em; }
+.press-club .pr:not(.pr--feature) .pr-img { aspect-ratio: 16 / 9; }
+.press-members { margin-top: clamp(40px, 6vw, 64px); }
+.press-sub { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.04em; margin-bottom: 18px; }
+.press-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.press-grid .pr-title { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.press-grid .pr-img { aspect-ratio: 4 / 3; }
+.pr-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .pr-img img { transition: none; } }
+@media (max-width: 1000px) { .press-club { grid-template-columns: minmax(0, 1fr); } .press-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .press-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Join steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; counter-reset: step; }
 .step { background: var(--paper); border-radius: var(--r-md); padding: 26px; display: grid; gap: 18px; align-content: start; }
@@ -655,6 +679,22 @@ a.pcard:hover .pcard-img img { transform: scale(1.03); }
     </div>
   </section>
 
+  <!-- Press: 대한청년일보 기사 -->
+  <section class="section" id="press" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="label" data-text="press.label"></span>
+        <h2 class="title" data-text="press.title"></h2>
+        <p class="lead" data-text="press.lead"></p>
+      </div>
+      <div class="press-club" id="press-club"></div>
+      <div class="press-members" id="press-members-box" hidden>
+        <h3 class="press-sub" data-text="press.membersTitle"></h3>
+        <div class="press-grid" id="press-members"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. Participation -->
   <section class="section" id="participation" style="padding-top:0">
     <div class="wrap">
@@ -733,6 +773,7 @@ const CONTENT = {
     { label: "혜택", href: "#benefits" },
     { label: "활동", href: "#programs" },
     { label: "모임 일정", href: "#schedule" },
+    { label: "기사", href: "#press" },
     { label: "참여 기준", href: "#participation" },
     { label: "멤버십", href: "#membership" }
   ],
@@ -864,6 +905,30 @@ const CONTENT = {
     ]
   },
 
+  // 대한청년일보 기사
+  // club: 클럽 활동 기사 (첫 번째가 크게 표시)
+  // members: 회원 인터뷰 — 본인 동의를 받은 분만 show: true 로 바꾸기 (false면 화면에 안 나옴)
+  press: {
+    label: "Press",
+    title: "기사로 만나는 스텝업클럽",
+    lead: "스텝업클럽의 모임과 회원들의 이야기는 대한청년일보가 기록합니다.",
+    club: [
+      { id: "581640", date: "2026.11.08", tag: "모임 후기", title: "스텝업클럽×통바이브 백성진, AI로 ‘첫 결과물’ 만드는 3시간 실습 클래스 열어", desc: "스파크플러스 선릉점에서 열린 스텝업클럽×통바이브 AI 실습 클래스 ‘통(通)하는 AI’ 현장.", img: "https://img.ehom.kr/news/2026/11/08/0fe31b0263036d378abaf539abfa02af000806.jpg" },
+      { id: "426327", date: "2025.09.13", tag: "리더의 모임", title: "청년 행복이 곧 나라의 힘, ‘성장하는 남녀들의 모임’ 첫 프로젝트 열린다", desc: "서진욱 리더가 기획한 ‘성장하는 남녀들의 모임’ 첫 프로젝트.", img: "https://www.koreayouthdaily.com/modules/news/upload/news/s135024/2025/09/13/2edf2dedfe0ff349a73deb0056593234223053.png" }
+    ],
+    membersTitle: "대한청년일보가 만난 스텝업클럽 회원",
+    members: [
+      { show: false, name: "고나혜", role: "프로골퍼", id: "393879", date: "2025.07.02", title: "고나혜 프로, “골프는 내 인생을 바꾼 언어입니다”", img: "https://img.ehom.kr/news/2025/07/02/5b91f0cb989ca5f1c6b861fefef86972012535.jpg" },
+      { show: false, name: "추장호", role: "한국기업자금연구소 대표", id: "393347", date: "2025.05.13", title: "한국기업자금연구소 추장호 대표, “몰라서 못 받는 일은 없도록 하겠습니다”", img: "https://img.ehom.kr/news/2025/06/30/78d99970d2ce79645aa634b62537c74e154338.png" },
+      { show: false, name: "문화윤", role: "디바스킨 대표", id: "393389", date: "2025.06.18", title: "디바스킨 문화윤 대표, “피부도 숨을 쉰다, 진짜 회복은 속부터”", img: "https://img.ehom.kr/news/2025/06/30/50c86e9f79021a9b35c6aed59447ea47171240.png" },
+      { show: false, name: "이보영", role: "트라움랩 대표", id: "393368", date: "2025.01.07", title: "“나다운 삶을 설계하다”, 트라움랩 이보영 대표", img: "https://img.ehom.kr/news/2025/06/30/17c10d2b79a71db4054a10669c33d1c5164826.png" },
+      { show: false, name: "이원희", role: "공인회계사", id: "558236", date: "2026.10.06", title: "회계는 기업의 미래를 만드는 언어다… 이원희 회계사", img: "https://www.koreayouthdaily.com/modules/news/upload/news/s135024/2026/10/06/688865d353f5f802b6f27999b146a6ee210305.jpg" },
+      { show: false, name: "김민승", role: "에스앤비즈 대표 · 운영진", id: "462203", date: "2026.01.25", title: "기회는 기다림이 아니라 선택에서 시작된다, 김민승 대표의 방식", img: "https://www.koreayouthdaily.com/modules/news/upload/news/s135024/2026/01/25/3bd84c5ad8497130ab620c7443ba6de3182925.jpg" },
+      { show: false, name: "장유민", role: "뷰티풀가야금 대표", id: "457967", date: "2026.01.08", title: "뷰티풀가야금, 한국관광공사 ‘K-컬처 특화 여행상품 15선’ 선정", img: "https://www.koreayouthdaily.com/modules/news/upload/news/s135024/2026/01/08/94e007f781b63c095043469e158418f2221606.png" },
+      { show: false, name: "조은아", role: "강사온스쿨 대표", id: "503086", date: "2026.05.21", title: "대한청년일보·강사온스쿨, 강사 브랜딩 및 교육 콘텐츠 확산 협력 본격화", img: "https://www.koreayouthdaily.com/modules/news/upload/news/s135024/2026/05/21/ad333b95b26ce9b2f270dd3aec980daa144527.png" }
+    ]
+  },
+
   participation: {
     label: "Who We Welcome",
     title: "초대와 신뢰로 만들어지는 클럽",
@@ -982,6 +1047,22 @@ const CONTENT = {
   $("#rules").innerHTML = crit(P.rules, CROSS);
 
   $("#ticket-notes").innerHTML = CONTENT.membership.notes.map((n) => `<li><b>${esc(n.title)}</b><span>${esc(n.desc)}</span></li>`).join("");
+  // 기사
+  const KYD = (id) => "https://www.koreayouthdaily.com/news/" + id;
+  const PR = CONTENT.press;
+  const prCard = (a, i, member) => `<a class="pr${!member && i === 0 ? " pr--feature" : ""}" href="${KYD(esc(a.id))}" target="_blank" rel="noopener">
+      <div class="pr-img"><img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div class="pr-body">
+        <span class="pr-meta">${member ? `<span class="pr-name">${esc(a.name)}</span><span>${esc(a.role)}</span>` : `<b>${esc(a.tag)}</b><span>${esc(a.date)}</span>`}</span>
+        <span class="pr-title">${esc(a.title)}</span>
+        ${!member && a.desc ? `<span class="pr-desc">${esc(a.desc)}</span>` : ""}
+        <span class="pr-go">기사 보기 ↗</span>
+      </div></a>`;
+  $("#press-club").innerHTML = PR.club.map((a, i) => prCard(a, i, false)).join("");
+  const shown = PR.members.filter((m) => m.show);
+  $("#press-members").innerHTML = shown.map((a, i) => prCard(a, i, true)).join("");
+  $("#press-members-box").hidden = !shown.length;
+
   $("#steps").innerHTML = CONTENT.steps.map((s, i) => `<li class="step"><span class="step-n">${i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div></li>`).join("");
   $(".notice").hidden = !CONTENT.notice;
 
