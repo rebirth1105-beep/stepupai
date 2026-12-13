@@ -131,6 +131,8 @@ a.pcard:hover .pcard-img img { transform: scale(1.03); }
 .cat.read { background: var(--sprout-soft); color: var(--sprout); }
 .cat.culture { background: var(--plum-soft); color: var(--plum); }
 .cat.net { background: var(--line); color: var(--ink-2); }
+.cat.food { background: color-mix(in srgb, #D99A2B 18%, var(--paper)); color: #A86E0E; }
+@media (prefers-color-scheme: dark) { .cat.food { color: #E8B95A; } }
 
 .cal-card { background: var(--paper); border-radius: var(--r-lg); padding: clamp(22px, 3vw, 32px); min-width: 0; }
 .cal-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -355,6 +357,7 @@ a.pcard:hover .pcard-img img { transform: scale(1.03); }
             <span style="--c:var(--sprout)">독서모임</span>
             <span style="--c:var(--plum)">문화생활</span>
             <span style="--c:var(--ink-3)">네트워킹</span>
+            <span style="--c:#D99A2B">맛집 투어</span>
           </div>
           <div class="cal" id="cal"></div>
           <div class="day-detail" id="day-detail"></div>
@@ -470,12 +473,13 @@ const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbHloye_nkQa
    ========================================================= */
 (function () {
   const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbHloye_nkQaIAhvY58pICabJmKm2mnm5T3z-KeWHNKW2fb2y0xv9BcI1w_OI1U-7z23kOpAMg7MzD/pub?gid=483007514&single=true&output=csv";
-  const TYPE_BY_LABEL = { "강의·클래스": "class", "강의": "class", "클래스": "class", "독서모임": "read", "독서": "read", "문화생활": "culture", "문화": "culture", "네트워킹": "net" };
+  const TYPE_BY_LABEL = { "강의·클래스": "class", "강의": "class", "클래스": "class", "독서모임": "read", "독서": "read", "문화생활": "culture", "문화": "culture", "네트워킹": "net", "맛집 투어": "food", "맛집투어": "food", "맛집": "food" };
   const TYPE = {
     class: { label: "강의·클래스", color: "var(--green)" },
     read: { label: "독서모임", color: "var(--sprout)" },
     culture: { label: "문화생활", color: "var(--plum)" },
-    net: { label: "네트워킹", color: "var(--ink-3)" }
+    net: { label: "네트워킹", color: "var(--ink-3)" },
+    food: { label: "맛집 투어", color: "#D99A2B" }
   };
   const DOW = ["일", "월", "화", "수", "목", "금", "토"];
   const pad = (n) => String(n).padStart(2, "0");
@@ -572,7 +576,7 @@ const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbHloye_nkQa
   }
 
   // 지난 모임: 시트의 지난 날짜 행 (사진 칸 = meetups/ 폴더 파일명 또는 https 주소, 후기 링크 = 기사 등)
-  const TYPE_BG = { class: "var(--green-soft)", read: "var(--sprout-soft)", culture: "var(--plum-soft)", net: "var(--line)" };
+  const TYPE_BG = { class: "var(--green-soft)", read: "var(--sprout-soft)", culture: "var(--plum-soft)", net: "var(--line)", food: "color-mix(in srgb, #D99A2B 18%, var(--paper))" };
   function renderPast() {
     const past = EVENTS.filter((e) => e.date < todayKey).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
     document.getElementById("past").hidden = !past.length;
