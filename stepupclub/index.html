@@ -99,8 +99,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .logo-mark { width: 22px; height: 22px; flex: none; }
 .logo-short { display: none; }
 @media (max-width: 680px) { .logo-full { display: none; } .logo-short { display: inline; } }
-.nav { display: flex; gap: 30px; font-size: 15px; color: var(--ink-2); }
-.nav a { text-decoration: none; }
+.nav { display: flex; gap: 24px; font-size: 15px; color: var(--ink-2); }
+.nav a { text-decoration: none; white-space: nowrap; }
+.food-door { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 22px clamp(24px, 4vw, 40px); border-radius: var(--r-md); background: var(--dark); color: var(--on-dark); text-decoration: none; }
+.food-door b { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+.food-door span { color: var(--on-dark-2); font-size: 15px; }
+.food-door .go { font-weight: 600; color: var(--on-dark); }
 .nav a:hover { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 6px; }
 .logo { white-space: nowrap; }
@@ -669,6 +673,10 @@ a.pcard:hover .pcard-img img { transform: scale(1.03); }
         <div class="past-head"><span class="label">Past Meetups</span><h3>지난 모임</h3></div>
         <div class="past-list" id="past-list"></div>
       </div>
+      <a class="food-door" href="food/">
+        <div><b>매주 목요일 점심 1시, 선릉 맛집 투어</b><br><span>가입도 참가비도 없이 부담 없이 오세요 · 식사는 1/N</span></div>
+        <span class="go">맛집 투어 보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -762,6 +770,7 @@ const CONTENT = {
     { label: "혜택", href: "#benefits" },
     { label: "활동", href: "#programs" },
     { label: "모임 일정", href: "#schedule" },
+    { label: "맛집 투어", href: "food/" },
     { label: "기사", href: "#press" },
     { label: "참여 기준", href: "#participation" },
     { label: "멤버십", href: "#membership" }
