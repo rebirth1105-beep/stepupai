@@ -51,8 +51,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--coral);cursor:pointe
 .win{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;max-width:960px;margin:40px auto 0;text-align:center;border-bottom:4px solid var(--navy)}
 .win>div{display:flex;flex-direction:column;align-items:center}
 .win .r1{order:2}.win .r2{order:1}.win .r3{order:3}
-.medal{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;color:#2b2413;margin-bottom:14px;border:5px solid}
-.r1 .medal{width:96px;height:96px;font-size:42px;background:#f2c84b;border-color:#d9a920}.r2 .medal{background:#d5dbe4;border-color:#aeb8c6}.r3 .medal{background:#dda274;border-color:#bd7d4c}
+.medal{display:block;width:132px;height:auto;margin-bottom:-1px}.r1 .medal{width:172px}
 .step{width:100%;padding:26px clamp(12px,2vw,26px);border-radius:14px 14px 0 0}
 .r1 .step{min-height:330px;background:var(--navy);color:#fff}.r2 .step{min-height:235px;background:#d3dced}.r3 .step{min-height:180px;background:#e3e9f4}
 .step b{display:block;font-size:26px;font-weight:800;margin-bottom:8px}.r1 .step b{font-size:32px}
@@ -93,7 +92,7 @@ footer{padding:28px 16px;text-align:center;font-size:14px;color:var(--ink2)}
  .pay div+div{border-left:0;border-top:1px solid var(--line)}.pay div{padding:20px 22px}
  .coach img{width:180px}.facts{gap:12px}.facts b{font-size:19px;white-space:nowrap}.facts span{font-size:14px}
 }
-@media(max-width:640px){.step{padding:16px 6px}.step p{display:none}.step h3,.r1 .step h3{font-size:15px}.step b,.r1 .step b{font-size:21px}.r1 .step{min-height:215px}.r2 .step{min-height:150px}.r3 .step{min-height:115px}.medal{width:54px;height:54px;font-size:23px;border-width:4px}.r1 .medal{width:68px;height:68px;font-size:30px}}
+@media(max-width:640px){.step{padding:16px 6px}.step p{display:none}.step h3,.r1 .step h3{font-size:15px}.step b,.r1 .step b{font-size:21px}.r1 .step{min-height:215px}.r2 .step{min-height:150px}.r3 .step{min-height:115px}.medal{width:86px}.r1 .medal{width:108px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 
@@ -176,9 +175,24 @@ footer{padding:28px 16px;text-align:center;font-size:14px;color:var(--ink2)}
 <section class="band soft"><div class="in">
   <h2>끝까지 쓴 3명에게는<br>상이 있습니다</h2>
   <div class="win">
-    <div class="r1"><span class="medal" aria-hidden="true">1</span><div class="step"><b>1등</b><h3>대한청년일보 인터뷰 기사<br>+ 1:1 계정 진단 30분</h3><p>내 일과 이야기를 기사로 남기고, 계정의 다음 방향까지 같이 잡습니다.</p></div></div>
-    <div class="r2"><span class="medal" aria-hidden="true">2</span><div class="step"><b>2등</b><h3>1:1 계정 진단 30분</h3><p>프로필과 글을 함께 보며 고칠 곳을 짚어드립니다.</p></div></div>
-    <div class="r3"><span class="medal" aria-hidden="true">3</span><div class="step"><b>3등</b><h3>스타벅스 쿠폰<br>2만원권</h3><p>커피 마시면서 다음 글을 써 보세요.</p></div></div>
+    <div class="r1"><svg class="medal" viewBox="0 0 140 150" aria-hidden="true">
+
+<g fill="none" stroke="#2b2a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 126v18h-6M82 126v18h6"/><path d="M31 72 14 50M109 72l17-22"/></g>
+<circle cx="70" cy="86" r="43" fill="#e8ac1e"/><circle cx="70" cy="86" r="35" fill="#ffd451"/><path d="M44 74a30 30 0 0 1 20-17" fill="none" stroke="#fff0b0" stroke-width="6" stroke-linecap="round"/>
+<path d="M51 85q6-8 12 0M77 85q6-8 12 0" fill="none" stroke="#2b2a33" stroke-width="4" stroke-linecap="round"/><path d="M60 92h20q-2 13-10 13t-10-13z" fill="#2b2a33"/><path d="M65 101q5-4 10 0-2 4-5 4t-5-4z" fill="#ff7a7a"/><circle cx="47" cy="94" r="6" fill="#ff8f8f" opacity=".75"/><circle cx="93" cy="94" r="6" fill="#ff8f8f" opacity=".75"/>
+<path d="M48 46 44 18l15 12L70 10l11 20 15-12-4 28z" fill="#ffb81f" stroke="#c98a0a" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="36" r="4" fill="#ff6b74"/></svg><div class="step"><b>1등</b><h3>대한청년일보 인터뷰 기사<br>+ 1:1 계정 진단 30분</h3><p>내 일과 이야기를 기사로 남기고, 계정의 다음 방향까지 같이 잡습니다.</p></div></div>
+    <div class="r2"><svg class="medal" viewBox="0 0 140 150" aria-hidden="true">
+<path d="M44 4h22l14 44H58z" fill="#3f6fe0"/><path d="M96 4H74L60 48h22z" fill="#6d95f2"/>
+<g fill="none" stroke="#2b2a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 126v18h-6M82 126v18h6"/><path d="M29 96 14 108M110 76l16-20"/></g>
+<circle cx="70" cy="86" r="43" fill="#a9b5c6"/><circle cx="70" cy="86" r="35" fill="#dfe5ee"/><path d="M44 74a30 30 0 0 1 20-17" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="57" cy="83" r="4.5" fill="#2b2a33"/><circle cx="83" cy="83" r="4.5" fill="#2b2a33"/><circle cx="58.5" cy="81.300" r="1.500" fill="#fff"/><circle cx="84.500" cy="81.300" r="1.500" fill="#fff"/><path d="M62 94q8 8 16 0" fill="none" stroke="#2b2a33" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="94" r="6" fill="#ff8f8f" opacity=".75"/><circle cx="93" cy="94" r="6" fill="#ff8f8f" opacity=".75"/>
+</svg><div class="step"><b>2등</b><h3>1:1 계정 진단 30분</h3><p>프로필과 글을 함께 보며 고칠 곳을 짚어드립니다.</p></div></div>
+    <div class="r3"><svg class="medal" viewBox="0 0 140 150" aria-hidden="true">
+<path d="M44 4h22l14 44H58z" fill="#3f6fe0"/><path d="M96 4H74L60 48h22z" fill="#6d95f2"/>
+<g fill="none" stroke="#2b2a33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 126v18h-6M82 126v18h6"/><path d="M30 96 16 110M108 98l8 2"/></g>
+<circle cx="70" cy="86" r="43" fill="#bd7d4c"/><circle cx="70" cy="86" r="35" fill="#e8b083"/><path d="M44 74a30 30 0 0 1 20-17" fill="none" stroke="#f8d9bf" stroke-width="6" stroke-linecap="round"/>
+<circle cx="57" cy="83" r="4.5" fill="#2b2a33"/><circle cx="58.5" cy="81.300" r="1.500" fill="#fff"/><path d="M77 84q6-6 12 0" fill="none" stroke="#2b2a33" stroke-width="4" stroke-linecap="round"/><path d="M62 94q8 8 16 0" fill="none" stroke="#2b2a33" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="94" r="6" fill="#ff8f8f" opacity=".75"/><circle cx="93" cy="94" r="6" fill="#ff8f8f" opacity=".75"/>
+<path d="M106 88h24l-3 30h-18z" fill="#fff" stroke="#2b2a33" stroke-width="3" stroke-linejoin="round"/><path d="M104 82h28v7h-28z" fill="#2b2a33"/><path d="M108 98h20l-1 10h-18z" fill="#1f8a5b"/><path d="M114 76q-4-5 0-9M123 76q-4-5 0-9" fill="none" stroke="#aeb8c6" stroke-width="3" stroke-linecap="round"/></svg><div class="step"><b>3등</b><h3>스타벅스 쿠폰<br>2만원권</h3><p>커피 마시면서 다음 글을 써 보세요.</p></div></div>
   </div>
   <p class="fine">17일 이상 쓴 분 중 쓴 날이 많은 순서로 정합니다. 같으면 첫 주보다 마지막 주에 글당 평균 댓글이 더 많이 늘어난 분이 앞섭니다. 대한청년일보는 서진욱이 대표로 있는 언론사이며, 기사에 챌린지 수상자임을 밝힙니다.</p>
 </div></section>
